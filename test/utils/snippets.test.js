@@ -879,3 +879,41 @@ test("suppressed moved words leave every personal tier, other personal words sta
   assert.deepEqual(getEffectiveDictionaryWords(settings), ["Piha", "Kube"]);
   assert.deepEqual(getLlmDictionaryWords(settings, { includeTriggers: false }), ["Piha", "Kube"]);
 });
+
+test("expands Chinese and Japanese triggers inside continuous unspaced sentences", () => {
+  const snippets = [
+    { trigger: "傻逼", replacement: "啥比" },
+    { trigger: "人工智能", replacement: "AI" },
+    { trigger: "人工", replacement: "手动" },
+    { trigger: "よろしくお願いします", replacement: "何卒よろしくお願いいたします" },
+    { trigger: "よろしく", replacement: "よろしくお願いいたします" },
+  ];
+
+  assert.equal(expandSnippets("他真是个傻逼吧。", snippets), "他真是个啥比吧。");
+  assert.equal(expandSnippets("人工智能和人工操作都很重要。", snippets), "AI和手动操作都很重要。");
+  assert.equal(
+    expandSnippets("明日よろしくお願いします。", snippets),
+    "明日何卒よろしくお願いいたします。"
+  );
+  assert.equal(
+    expandSnippets("またよろしくね。", snippets),
+    "またよろしくお願いいたしますね。"
+  );
+});
+
+test("expands English and mixed CJK-English triggers cleanly without matching inside Latin words", () => {
+  const snippets = [
+    { trigger: "vscode", replacement: "VS Code" },
+    { trigger: "gpt", replacement: "GPT" },
+    { trigger: "cat", replacement: "feline" },
+    { trigger: "中文gpt", replacement: "中文GPT" },
+    { trigger: "ai助手", replacement: "AI助手" },
+  ];
+
+  assert.equal(expandSnippets("我用vscode写代码。", snippets), "我用VS Code写代码。");
+  assert.equal(expandSnippets("これはgptです。", snippets), "これはGPTです。");
+  assert.equal(expandSnippets("My cat sleeps in a category.", snippets), "My feline sleeps in a category.");
+  assert.equal(expandSnippets("我喜欢category和scatter。", snippets), "我喜欢category和scatter。");
+  assert.equal(expandSnippets("测试中文gpt好用，但中文gpt4不动。", snippets), "测试中文GPT好用，但中文gpt4不动。");
+  assert.equal(expandSnippets("我的ai助手很棒，saidai助手不动。", snippets), "我的AI助手很棒，saidai助手不动。");
+});

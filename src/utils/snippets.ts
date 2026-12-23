@@ -34,6 +34,17 @@ export function foldCapitalIDot(value: string): string {
   return value.replace(/İ/g, "i");
 }
 
+// Scripts written without inter-word spaces (Chinese, Japanese, Thai, etc.).
+// A trigger edge belonging to one of these scripts can match inside continuous
+// text, while a Latin/spaced-script edge still requires a boundary (including
+// an adjacent unspaced-script character for mixed CJK+English phrases).
+const UNSPACED_SCRIPT_SOURCE =
+  "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Bopomofo}\\p{Script=Thai}";
+const STARTS_WITH_UNSPACED_SCRIPT = new RegExp(`^[${UNSPACED_SCRIPT_SOURCE}]`, "u");
+const ENDS_WITH_UNSPACED_SCRIPT = new RegExp(`[${UNSPACED_SCRIPT_SOURCE}]$`, "u");
+const LEFT_WORD_BOUNDARY = `(?<=^|[\\s\\p{P}\\p{S}${UNSPACED_SCRIPT_SOURCE}])`;
+const RIGHT_WORD_BOUNDARY = `(?=$|[\\s\\p{P}\\p{S}${UNSPACED_SCRIPT_SOURCE}])`;
+
 function buildMatcher(snippets: Snippet[]): SnippetMatcher | null {
   const replacements = new Map<string, string>();
   for (const { trigger, replacement } of snippets) {
@@ -48,16 +59,19 @@ function buildMatcher(snippets: Snippet[]): SnippetMatcher | null {
   }
   if (replacements.size === 0) return null;
 
-  // Longest-first so "investor ask" wins over a shorter "ask" trigger.
-  const escaped = [...replacements.keys()]
+  // Longest-first so "investor ask" or longer CJK phrases win over shorter triggers.
+  const branches = [...replacements.keys()]
     .sort((a, b) => b.length - a.length)
-    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .map((t) => t.replace(/i/g, "[iİ]").replace(/ı/g, "[ıI]"));
-  // Unicode-aware word boundaries — triggers never match inside a word.
-  const regex = new RegExp(
-    `(?<=^|[\\s\\p{P}\\p{S}])(?:${escaped.join("|")})(?=$|[\\s\\p{P}\\p{S}])`,
-    "giu"
-  );
+    .map((key) => {
+      const escaped = key
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/i/g, "[iİ]")
+        .replace(/ı/g, "[ıI]");
+      const left = STARTS_WITH_UNSPACED_SCRIPT.test(key) ? "" : LEFT_WORD_BOUNDARY;
+      const right = ENDS_WITH_UNSPACED_SCRIPT.test(key) ? "" : RIGHT_WORD_BOUNDARY;
+      return `${left}${escaped}${right}`;
+    });
+  const regex = new RegExp(`(?:${branches.join("|")})`, "giu");
   return { regex, replacements };
 }
 
