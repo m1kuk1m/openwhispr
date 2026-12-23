@@ -2537,7 +2537,9 @@
         "historyLockedByOrg": "您的组织已关闭本地听写历史记录，因此听写内容不会被保存。",
         "openPrivacyData": "打开隐私与数据",
         "stripTrailingPeriod": "自动删除末尾句号",
-        "stripTrailingPeriodDescription": "听写输出时自动去掉最后一句话末尾的句号（。/.），保留问号、感叹号、省略号和英文缩写。"
+        "stripTrailingPeriodDescription": "听写输出时自动去掉最后一句话末尾的句号（。/.），保留问号、感叹号、省略号和英文缩写。",
+        "sendSnippetTriggersToAi": "将片段触发词发送给语音模型与 AI",
+        "sendSnippetTriggersToAiDescription": "开启后会将片段触发词作为热词提示发给语音模型和 AI 润色；关闭则仅在本地做正则替换，绝不发送给任何 AI。"
       },
       "audio": {
         "title": "音频",

@@ -441,7 +441,10 @@ function analyticsSyncEnabled(settings = getSettings()) {
 
 function buildCloudCleanupDictionary(settings, rawText) {
   const fields = getCloudLlmDictionaryFields(settings);
-  const matchedTriggers = matchedSnippetTriggers(rawText, settings?.snippets);
+  const matchedTriggers =
+    settings?.sendSnippetTriggersToAi === false
+      ? []
+      : matchedSnippetTriggers(rawText, settings?.snippets);
   if (matchedTriggers.length === 0) return fields;
   const seen = new Set(
     [...fields.customDictionary, ...(fields.sharedDictionary ?? [])].map(dictionaryWordKey)
@@ -4327,7 +4330,10 @@ class AudioManager {
     { wasCancelled, onScriptHandled } = {}
   ) {
     let cleanupScriptHandled = false;
-    const matchedTriggers = matchedSnippetTriggers(rawText, settings?.snippets);
+    const matchedTriggers =
+      settings?.sendSnippetTriggersToAi === false
+        ? []
+        : matchedSnippetTriggers(rawText, settings?.snippets);
     const cleanupModelConfig = {
       ...baseConfig,
       ...(matchedTriggers.length > 0 ? { extraDictionaryWords: matchedTriggers } : {}),
@@ -4581,7 +4587,9 @@ class AudioManager {
 
         const targetModel = route.kind === "agent" ? route.model : cleanupModel;
         const matchedTriggers =
-          route.kind === "cleanup" ? matchedSnippetTriggers(normalizedText, settings.snippets) : [];
+          route.kind === "cleanup" && settings?.sendSnippetTriggersToAi !== false
+            ? matchedSnippetTriggers(normalizedText, settings.snippets)
+            : [];
         const reasoningConfig =
           route.kind === "cleanup"
             ? {

@@ -2537,7 +2537,9 @@
         "historyLockedByOrg": "組織によってローカルの音声入力履歴がオフになっているため、保存されません。",
         "openPrivacyData": "プライバシーとデータを開く",
         "stripTrailingPeriod": "末尾の句点を自動削除",
-        "stripTrailingPeriodDescription": "音声入力の最後にある句点（。/.）を自動的に削除します。疑問符、感嘆符、三点リーダー、略語はそのまま残します。"
+        "stripTrailingPeriodDescription": "音声入力の最後にある句点（。/.）を自動的に削除します。疑問符、感嘆符、三点リーダー、略語はそのまま残します。",
+        "sendSnippetTriggersToAi": "スニペットのトリガーを音声モデル・AIに送信",
+        "sendSnippetTriggersToAiDescription": "オンにするとトリガーを認識ヒントとして音声モデルやAI整形に送信します。オフにするとAIには送信せず、ローカルの正規表現置換のみを行います。"
       },
       "audio": {
         "title": "オーディオ",

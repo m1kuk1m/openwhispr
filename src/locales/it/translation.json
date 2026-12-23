@@ -2537,7 +2537,9 @@
         "historyLockedByOrg": "La cronologia locale delle dettature è disattivata dalla tua organizzazione, quindi le dettature non verranno salvate.",
         "openPrivacyData": "Apri Privacy e dati",
         "stripTrailingPeriod": "Rimuovi il punto finale",
-        "stripTrailingPeriodDescription": "Rimuove automaticamente il punto finale dal dettato mantenendo punti interrogativi, esclamativi, puntini di sospensione e abbreviazioni."
+        "stripTrailingPeriodDescription": "Rimuove automaticamente il punto finale dal dettato mantenendo punti interrogativi, esclamativi, puntini di sospensione e abbreviazioni.",
+        "sendSnippetTriggersToAi": "Invia i trigger degli snippet ai modelli vocali e di IA",
+        "sendSnippetTriggersToAiDescription": "Se attivo, i trigger vengono inviati come suggerimenti ai modelli vocali e di IA. Se disattivo, gli snippet vengono applicati solo localmente tramite regex."
       },
       "audio": {
         "title": "Audio",

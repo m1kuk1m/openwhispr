@@ -3309,7 +3309,9 @@
         "historyLockedByOrg": "Local dictation history is turned off by your organization, so dictations will not be saved.",
         "openPrivacyData": "Open Privacy & Data",
         "stripTrailingPeriod": "Remove trailing period",
-        "stripTrailingPeriodDescription": "Automatically remove the final period from dictation output while keeping question marks, exclamation marks, ellipses, and abbreviations."
+        "stripTrailingPeriodDescription": "Automatically remove the final period from dictation output while keeping question marks, exclamation marks, ellipses, and abbreviations.",
+        "sendSnippetTriggersToAi": "Send snippet triggers to speech & AI models",
+        "sendSnippetTriggersToAiDescription": "When on, snippet triggers are sent as recognition hints to speech and cleanup models. When off, snippets run strictly as local regex replacements and are never sent to AI."
       },
       "audio": {
         "title": "Audio",

@@ -836,6 +836,7 @@ interface DictionaryHintSettings {
   customDictionary?: string[] | null;
   snippets?: Snippet[] | null;
   sharedDictionaryHints?: SharedHintWords | null;
+  sendSnippetTriggersToAi?: boolean | null;
 }
 
 function wordList(value: unknown): string[] {
@@ -886,7 +887,12 @@ function sharedTiers(
  */
 export function getDictionaryHintTiers(settings?: DictionaryHintSettings | null): string[][] {
   const dictionary = getPersonalDictionaryWords(settings);
-  const snippets = Array.isArray(settings?.snippets) ? settings.snippets : [];
+  const snippets =
+    settings?.sendSnippetTriggersToAi === false
+      ? []
+      : Array.isArray(settings?.snippets)
+        ? settings.snippets
+        : [];
   const triggers = snippets
     .map((s) => s?.trigger)
     .filter((t): t is string => typeof t === "string" && t.length > 0);

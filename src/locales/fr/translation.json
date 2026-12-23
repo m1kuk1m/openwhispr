@@ -3315,7 +3315,9 @@
         "historyLockedByOrg": "L’historique local de dictée est désactivé par votre organisation : les dictées ne seront pas enregistrées.",
         "openPrivacyData": "Ouvrir Confidentialité & données",
         "stripTrailingPeriod": "Supprimer le point final",
-        "stripTrailingPeriodDescription": "Supprime automatiquement le point final de la dictée tout en conservant les points d'interrogation, d'exclamation, les points de suspension et les abréviations."
+        "stripTrailingPeriodDescription": "Supprime automatiquement le point final de la dictée tout en conservant les points d'interrogation, d'exclamation, les points de suspension et les abréviations.",
+        "sendSnippetTriggersToAi": "Envoyer les déclencheurs d'extraits aux modèles vocaux et d'IA",
+        "sendSnippetTriggersToAiDescription": "Activé : les déclencheurs sont envoyés comme indices de reconnaissance aux modèles vocaux et d'IA. Désactivé : les extraits sont remplacés uniquement localement par regex."
       },
       "audio": {
         "title": "Audio",

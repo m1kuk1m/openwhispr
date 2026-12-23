@@ -670,6 +670,7 @@ const BOOLEAN_SETTINGS = new Set([
   "autoPasteEnabled",
   "keepTranscriptionInClipboard",
   "stripTrailingPeriod",
+  "sendSnippetTriggersToAi",
   "dataRetentionEnabled",
   "saveDiscardedTranscriptions",
   "noteFilesEnabled",
@@ -1385,6 +1386,7 @@ export interface SettingsState
   autoPasteEnabled: boolean;
   keepTranscriptionInClipboard: boolean;
   stripTrailingPeriod: boolean;
+  sendSnippetTriggersToAi: boolean;
   noteFilesEnabled: boolean;
   noteFilesPath: string;
 
@@ -1788,6 +1790,7 @@ export interface SettingsState
   setAutoPasteEnabled: (value: boolean) => void;
   setKeepTranscriptionInClipboard: (value: boolean) => void;
   setStripTrailingPeriod: (value: boolean) => void;
+  setSendSnippetTriggersToAi: (value: boolean) => void;
   setNoteFilesEnabled: (value: boolean) => void;
   setNoteFilesPath: (value: string) => void;
   setIsSignedIn: (value: boolean) => void;
@@ -2319,6 +2322,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   autoPasteEnabled: readBoolean("autoPasteEnabled", true),
   keepTranscriptionInClipboard: readBoolean("keepTranscriptionInClipboard", false),
   stripTrailingPeriod: readBoolean("stripTrailingPeriod", false),
+  sendSnippetTriggersToAi: readBoolean("sendSnippetTriggersToAi", false),
   noteFilesEnabled: readBoolean("noteFilesEnabled", false),
   noteFilesPath: readString("noteFilesPath", ""),
   isSignedIn: readBoolean("isSignedIn", false),
@@ -3367,6 +3371,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   setAutoPasteEnabled: createBooleanSetter("autoPasteEnabled"),
   setKeepTranscriptionInClipboard: createBooleanSetter("keepTranscriptionInClipboard"),
   setStripTrailingPeriod: createBooleanSetter("stripTrailingPeriod"),
+  setSendSnippetTriggersToAi: createBooleanSetter("sendSnippetTriggersToAi"),
   setNoteFilesEnabled: createBooleanSetter("noteFilesEnabled"),
   setNoteFilesPath: createStringSetter("noteFilesPath"),
 

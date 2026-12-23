@@ -917,3 +917,24 @@ test("expands English and mixed CJK-English triggers cleanly without matching in
   assert.equal(expandSnippets("测试中文gpt好用，但中文gpt4不动。", snippets), "测试中文GPT好用，但中文gpt4不动。");
   assert.equal(expandSnippets("我的ai助手很棒，saidai助手不动。", snippets), "我的AI助手很棒，saidai助手不动。");
 });
+
+test("omits snippet triggers from AI/STT hint lists when sendSnippetTriggersToAi is false", () => {
+  const settings = {
+    customDictionary: ["OpenWhispr", "PostgreSQL"],
+    snippets: [
+      { trigger: "傻逼", replacement: "啥比" },
+      { trigger: "vscode", replacement: "VS Code" },
+    ],
+    sendSnippetTriggersToAi: false,
+  };
+
+  assert.deepEqual(getDictionaryHintTiers(settings), [["OpenWhispr", "PostgreSQL"], [], []]);
+  assert.deepEqual(getDictionaryHintWords(settings), ["OpenWhispr", "PostgreSQL"]);
+  assert.deepEqual(getKeywordDictionaryWords(settings), ["OpenWhispr", "PostgreSQL"]);
+  assert.deepEqual(getLlmDictionaryWords(settings, { includeTriggers: true }), [
+    "OpenWhispr",
+    "PostgreSQL",
+  ]);
+  // Local regex expansion still works deterministically.
+  assert.equal(expandSnippets("他用vscode写了个傻逼bug。", settings.snippets), "他用VS Code写了个啥比bug。");
+});

@@ -673,6 +673,8 @@ export default function SettingsPage({
     setKeepTranscriptionInClipboard,
     stripTrailingPeriod,
     setStripTrailingPeriod,
+    sendSnippetTriggersToAi,
+    setSendSnippetTriggersToAi,
     floatingIconAutoHide,
     setFloatingIconAutoHide,
     startMinimized,
@@ -727,6 +729,8 @@ export default function SettingsPage({
       setKeepTranscriptionInClipboard: settings.setKeepTranscriptionInClipboard,
       stripTrailingPeriod: settings.stripTrailingPeriod,
       setStripTrailingPeriod: settings.setStripTrailingPeriod,
+      sendSnippetTriggersToAi: settings.sendSnippetTriggersToAi,
+      setSendSnippetTriggersToAi: settings.setSendSnippetTriggersToAi,
       floatingIconAutoHide: settings.floatingIconAutoHide,
       setFloatingIconAutoHide: settings.setFloatingIconAutoHide,
       startMinimized: settings.startMinimized,
@@ -1999,6 +2003,8 @@ export default function SettingsPage({
             setKeepTranscriptionInClipboard={setKeepTranscriptionInClipboard}
             stripTrailingPeriod={stripTrailingPeriod}
             setStripTrailingPeriod={setStripTrailingPeriod}
+            sendSnippetTriggersToAi={sendSnippetTriggersToAi}
+            setSendSnippetTriggersToAi={setSendSnippetTriggersToAi}
             autoLearnCorrections={autoLearnCorrections}
             setAutoLearnCorrections={setAutoLearnCorrections}
             floatingIconAutoHide={floatingIconAutoHide}

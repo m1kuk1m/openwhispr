@@ -2537,7 +2537,9 @@
         "historyLockedByOrg": "您的組織已關閉本機聽寫歷史記錄，因此聽寫內容不會被儲存。",
         "openPrivacyData": "開啟隱私與資料",
         "stripTrailingPeriod": "自動刪除末尾句號",
-        "stripTrailingPeriodDescription": "聽寫輸出時自動移除最後一句話末尾的句號（。/.），保留問號、驚嘆號、刪節號和英文縮寫。"
+        "stripTrailingPeriodDescription": "聽寫輸出時自動移除最後一句話末尾的句號（。/.），保留問號、驚嘆號、刪節號和英文縮寫。",
+        "sendSnippetTriggersToAi": "將片段觸發詞發送給語音模型與 AI",
+        "sendSnippetTriggersToAiDescription": "開啟後會將片段觸發詞作為熱詞提示發送給語音模型與 AI 潤飾；關閉則僅在本地進行正規表示式替換，絕不發送給任何 AI。"
       },
       "audio": {
         "title": "音訊",

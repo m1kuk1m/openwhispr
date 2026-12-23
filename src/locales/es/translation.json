@@ -2589,7 +2589,9 @@
         "historyLockedByOrg": "Tu organización desactivó el historial local de dictado, por lo que los dictados no se guardarán.",
         "openPrivacyData": "Abrir Privacidad y datos",
         "stripTrailingPeriod": "Eliminar punto final",
-        "stripTrailingPeriodDescription": "Elimina automáticamente el punto final del dictado conservando signos de interrogación, exclamación, puntos suspensivos y abreviaturas."
+        "stripTrailingPeriodDescription": "Elimina automáticamente el punto final del dictado conservando signos de interrogación, exclamación, puntos suspensivos y abreviaturas.",
+        "sendSnippetTriggersToAi": "Enviar activadores de fragmentos a los modelos de voz e IA",
+        "sendSnippetTriggersToAiDescription": "Al activarlo, los activadores se envían como pistas de reconocimiento a los modelos de voz e IA. Al desactivarlo, los fragmentos se aplican solo localmente mediante expresiones regulares."
       },
       "audio": {
         "title": "Audio",

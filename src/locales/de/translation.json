@@ -3309,7 +3309,9 @@
         "historyLockedByOrg": "Der lokale Diktatverlauf wurde von Ihrer Organisation deaktiviert, daher werden Diktate nicht gespeichert.",
         "openPrivacyData": "Datenschutz & Daten öffnen",
         "stripTrailingPeriod": "Abschließenden Punkt entfernen",
-        "stripTrailingPeriodDescription": "Entfernt automatisch den letzten Punkt am Ende eines Diktats, behält aber Fragezeichen, Ausrufezeichen, Auslassungspunkte und Abkürzungen bei."
+        "stripTrailingPeriodDescription": "Entfernt automatisch den letzten Punkt am Ende eines Diktats, behält aber Fragezeichen, Ausrufezeichen, Auslassungspunkte und Abkürzungen bei.",
+        "sendSnippetTriggersToAi": "Snippet-Auslöser an Sprach- & KI-Modelle senden",
+        "sendSnippetTriggersToAiDescription": "Wenn aktiviert, werden Snippet-Auslöser als Erkennungshinweise an Sprach- und Bereinigungsmodelle gesendet. Wenn deaktiviert, erfolgen Snippets ausschließlich lokal per Regex."
       },
       "audio": {
         "title": "Audio",

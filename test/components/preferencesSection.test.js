@@ -41,6 +41,8 @@ function baseProps(overrides = {}) {
     setKeepTranscriptionInClipboard: () => {},
     stripTrailingPeriod: false,
     setStripTrailingPeriod: () => {},
+    sendSnippetTriggersToAi: false,
+    setSendSnippetTriggersToAi: () => {},
     autoLearnCorrections: true,
     setAutoLearnCorrections: () => {},
     floatingIconAutoHide: false,

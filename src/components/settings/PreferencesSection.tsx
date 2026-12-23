@@ -62,6 +62,8 @@ export interface PreferencesSectionProps {
   setKeepTranscriptionInClipboard: (value: boolean) => void;
   stripTrailingPeriod?: boolean;
   setStripTrailingPeriod?: (value: boolean) => void;
+  sendSnippetTriggersToAi?: boolean;
+  setSendSnippetTriggersToAi?: (value: boolean) => void;
   autoLearnCorrections: boolean;
   setAutoLearnCorrections: (value: boolean) => void;
   floatingIconAutoHide: boolean;
@@ -119,6 +121,8 @@ export default function PreferencesSection({
   setKeepTranscriptionInClipboard,
   stripTrailingPeriod = false,
   setStripTrailingPeriod,
+  sendSnippetTriggersToAi = false,
+  setSendSnippetTriggersToAi,
   autoLearnCorrections,
   setAutoLearnCorrections,
   floatingIconAutoHide,
@@ -564,6 +568,20 @@ export default function PreferencesSection({
                 ariaLabel={t("settingsPage.general.dictation.stripTrailingPeriod")}
                 checked={stripTrailingPeriod}
                 onChange={(value) => setStripTrailingPeriod?.(value)}
+              />
+            </SettingsRow>
+          </SettingsPanelRow>
+
+          {/* Send snippet triggers to speech & AI models */}
+          <SettingsPanelRow>
+            <SettingsRow
+              label={t("settingsPage.general.dictation.sendSnippetTriggersToAi")}
+              description={t("settingsPage.general.dictation.sendSnippetTriggersToAiDescription")}
+            >
+              <Toggle
+                ariaLabel={t("settingsPage.general.dictation.sendSnippetTriggersToAi")}
+                checked={sendSnippetTriggersToAi}
+                onChange={(value) => setSendSnippetTriggersToAi?.(value)}
               />
             </SettingsRow>
           </SettingsPanelRow>

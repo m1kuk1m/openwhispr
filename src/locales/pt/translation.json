@@ -2501,7 +2501,9 @@
         "historyLockedByOrg": "O histórico local de ditado foi desativado pela sua organização, portanto os ditados não serão salvos.",
         "openPrivacyData": "Abrir Privacidade e dados",
         "stripTrailingPeriod": "Remover ponto final",
-        "stripTrailingPeriodDescription": "Remove automaticamente o ponto final do ditado, mantendo pontos de interrogação, exclamação, reticências e abreviações."
+        "stripTrailingPeriodDescription": "Remove automaticamente o ponto final do ditado, mantendo pontos de interrogação, exclamação, reticências e abreviações.",
+        "sendSnippetTriggersToAi": "Enviar gatilhos de trechos aos modelos de voz e IA",
+        "sendSnippetTriggersToAiDescription": "Quando ativado, os gatilhos são enviados como dicas de reconhecimento aos modelos de voz e IA. Quando desativado, os trechos funcionam apenas localmente via regex."
       },
       "audio": {
         "title": "Áudio",
