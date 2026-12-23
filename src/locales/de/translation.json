@@ -3307,7 +3307,9 @@
         "pasteNeedsX11": "Für automatisches Einfügen unter Linux ist xdotool erforderlich.",
         "historyDisabledWarning": "Die Datenaufbewahrung ist deaktiviert, daher werden Diktate nicht im Verlauf gespeichert.",
         "historyLockedByOrg": "Der lokale Diktatverlauf wurde von Ihrer Organisation deaktiviert, daher werden Diktate nicht gespeichert.",
-        "openPrivacyData": "Datenschutz & Daten öffnen"
+        "openPrivacyData": "Datenschutz & Daten öffnen",
+        "stripTrailingPeriod": "Abschließenden Punkt entfernen",
+        "stripTrailingPeriodDescription": "Entfernt automatisch den letzten Punkt am Ende eines Diktats, behält aber Fragezeichen, Ausrufezeichen, Auslassungspunkte und Abkürzungen bei."
       },
       "audio": {
         "title": "Audio",

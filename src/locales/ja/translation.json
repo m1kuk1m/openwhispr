@@ -2535,7 +2535,9 @@
         "pasteNeedsX11": "Linuxでの自動貼り付けには xdotool が必要です。",
         "historyDisabledWarning": "データ保持がオフになっているため、音声入力は履歴に保存されません。",
         "historyLockedByOrg": "組織によってローカルの音声入力履歴がオフになっているため、保存されません。",
-        "openPrivacyData": "プライバシーとデータを開く"
+        "openPrivacyData": "プライバシーとデータを開く",
+        "stripTrailingPeriod": "末尾の句点を自動削除",
+        "stripTrailingPeriodDescription": "音声入力の最後にある句点（。/.）を自動的に削除します。疑問符、感嘆符、三点リーダー、略語はそのまま残します。"
       },
       "audio": {
         "title": "オーディオ",

@@ -3313,7 +3313,9 @@
         "pasteNeedsX11": "Le collage automatique sous Linux nécessite xdotool.",
         "historyDisabledWarning": "La conservation des données est désactivée : les dictées ne seront pas enregistrées dans l’historique.",
         "historyLockedByOrg": "L’historique local de dictée est désactivé par votre organisation : les dictées ne seront pas enregistrées.",
-        "openPrivacyData": "Ouvrir Confidentialité & données"
+        "openPrivacyData": "Ouvrir Confidentialité & données",
+        "stripTrailingPeriod": "Supprimer le point final",
+        "stripTrailingPeriodDescription": "Supprime automatiquement le point final de la dictée tout en conservant les points d'interrogation, d'exclamation, les points de suspension et les abréviations."
       },
       "audio": {
         "title": "Audio",

@@ -2535,7 +2535,9 @@
         "pasteNeedsX11": "在 Linux 上自动粘贴需要安装 xdotool。",
         "historyDisabledWarning": "数据保留已关闭，因此听写内容不会保存到历史记录。",
         "historyLockedByOrg": "您的组织已关闭本地听写历史记录，因此听写内容不会被保存。",
-        "openPrivacyData": "打开隐私与数据"
+        "openPrivacyData": "打开隐私与数据",
+        "stripTrailingPeriod": "自动删除末尾句号",
+        "stripTrailingPeriodDescription": "听写输出时自动去掉最后一句话末尾的句号（。/.），保留问号、感叹号、省略号和英文缩写。"
       },
       "audio": {
         "title": "音频",

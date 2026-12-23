@@ -671,6 +671,8 @@ export default function SettingsPage({
     setAutoPasteEnabled,
     keepTranscriptionInClipboard,
     setKeepTranscriptionInClipboard,
+    stripTrailingPeriod,
+    setStripTrailingPeriod,
     floatingIconAutoHide,
     setFloatingIconAutoHide,
     startMinimized,
@@ -723,6 +725,8 @@ export default function SettingsPage({
       setAutoPasteEnabled: settings.setAutoPasteEnabled,
       keepTranscriptionInClipboard: settings.keepTranscriptionInClipboard,
       setKeepTranscriptionInClipboard: settings.setKeepTranscriptionInClipboard,
+      stripTrailingPeriod: settings.stripTrailingPeriod,
+      setStripTrailingPeriod: settings.setStripTrailingPeriod,
       floatingIconAutoHide: settings.floatingIconAutoHide,
       setFloatingIconAutoHide: settings.setFloatingIconAutoHide,
       startMinimized: settings.startMinimized,
@@ -1993,6 +1997,8 @@ export default function SettingsPage({
             setAutoPasteEnabled={setAutoPasteEnabled}
             keepTranscriptionInClipboard={keepTranscriptionInClipboard}
             setKeepTranscriptionInClipboard={setKeepTranscriptionInClipboard}
+            stripTrailingPeriod={stripTrailingPeriod}
+            setStripTrailingPeriod={setStripTrailingPeriod}
             autoLearnCorrections={autoLearnCorrections}
             setAutoLearnCorrections={setAutoLearnCorrections}
             floatingIconAutoHide={floatingIconAutoHide}

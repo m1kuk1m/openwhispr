@@ -60,6 +60,8 @@ export interface PreferencesSectionProps {
   setAutoPasteEnabled: (value: boolean) => void;
   keepTranscriptionInClipboard: boolean;
   setKeepTranscriptionInClipboard: (value: boolean) => void;
+  stripTrailingPeriod?: boolean;
+  setStripTrailingPeriod?: (value: boolean) => void;
   autoLearnCorrections: boolean;
   setAutoLearnCorrections: (value: boolean) => void;
   floatingIconAutoHide: boolean;
@@ -115,6 +117,8 @@ export default function PreferencesSection({
   setAutoPasteEnabled,
   keepTranscriptionInClipboard,
   setKeepTranscriptionInClipboard,
+  stripTrailingPeriod = false,
+  setStripTrailingPeriod,
   autoLearnCorrections,
   setAutoLearnCorrections,
   floatingIconAutoHide,
@@ -548,6 +552,20 @@ export default function PreferencesSection({
                 </div>
               )}
             </div>
+          </SettingsPanelRow>
+
+          {/* Strip trailing period */}
+          <SettingsPanelRow>
+            <SettingsRow
+              label={t("settingsPage.general.dictation.stripTrailingPeriod")}
+              description={t("settingsPage.general.dictation.stripTrailingPeriodDescription")}
+            >
+              <Toggle
+                ariaLabel={t("settingsPage.general.dictation.stripTrailingPeriod")}
+                checked={stripTrailingPeriod}
+                onChange={(value) => setStripTrailingPeriod?.(value)}
+              />
+            </SettingsRow>
           </SettingsPanelRow>
 
           {/* Auto-learn from corrections */}

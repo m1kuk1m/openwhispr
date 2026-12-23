@@ -2535,7 +2535,9 @@
         "pasteNeedsX11": "L’incollaggio automatico su Linux richiede xdotool.",
         "historyDisabledWarning": "La conservazione dei dati è disattivata, quindi le dettature non verranno salvate nella cronologia.",
         "historyLockedByOrg": "La cronologia locale delle dettature è disattivata dalla tua organizzazione, quindi le dettature non verranno salvate.",
-        "openPrivacyData": "Apri Privacy e dati"
+        "openPrivacyData": "Apri Privacy e dati",
+        "stripTrailingPeriod": "Rimuovi il punto finale",
+        "stripTrailingPeriodDescription": "Rimuove automaticamente il punto finale dal dettato mantenendo punti interrogativi, esclamativi, puntini di sospensione e abbreviazioni."
       },
       "audio": {
         "title": "Audio",

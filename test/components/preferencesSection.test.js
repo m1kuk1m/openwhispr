@@ -39,6 +39,8 @@ function baseProps(overrides = {}) {
     setAutoPasteEnabled: () => {},
     keepTranscriptionInClipboard: false,
     setKeepTranscriptionInClipboard: () => {},
+    stripTrailingPeriod: false,
+    setStripTrailingPeriod: () => {},
     autoLearnCorrections: true,
     setAutoLearnCorrections: () => {},
     floatingIconAutoHide: false,

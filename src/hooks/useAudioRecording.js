@@ -16,6 +16,7 @@ import { playStartCue, playStopCue } from "../utils/dictationCues";
 import { getSettings } from "../stores/settingsStore";
 import { expandSnippetsWithRuntimeContext } from "../utils/snippetRuntimeContext";
 import { standaloneSnippetTrigger } from "../utils/snippets";
+import { stripTrailingPeriod } from "../utils/stripTrailingPeriod";
 import { getRecordingErrorTitle, getRecordingErrorDescription } from "../utils/recordingErrors";
 import { providerErrorActions, providerErrorToastProps } from "../utils/describeProviderError";
 import {
@@ -1171,7 +1172,11 @@ export const useAudioRecording = (toast, options = {}) => {
           // legitimate replacement that happens to contain a snippet trigger.
           let pasteExactly = false;
           if (!result.selectionEdit?.sessionId && !outlivedAccount) {
-            const { snippets, uiLanguage } = getSettings();
+            const {
+              snippets,
+              uiLanguage,
+              stripTrailingPeriod: shouldStripTrailingPeriod,
+            } = getSettings();
             const standaloneTrigger = standaloneSnippetTrigger(result.text, snippets);
             pasteExactly = standaloneTrigger !== null;
             result.text = await expandSnippetsWithRuntimeContext(
@@ -1179,6 +1184,9 @@ export const useAudioRecording = (toast, options = {}) => {
               snippets,
               uiLanguage
             );
+            if (shouldStripTrailingPeriod && !pasteExactly && !result.assistantConversation) {
+              result.text = stripTrailingPeriod(result.text);
+            }
           }
 
           setTranscript(result.text);

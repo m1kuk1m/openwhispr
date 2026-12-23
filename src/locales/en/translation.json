@@ -3307,7 +3307,9 @@
         "pasteNeedsX11": "Automatic pasting on Linux requires xdotool.",
         "historyDisabledWarning": "Data retention is turned off, so dictations will not be saved to history.",
         "historyLockedByOrg": "Local dictation history is turned off by your organization, so dictations will not be saved.",
-        "openPrivacyData": "Open Privacy & Data"
+        "openPrivacyData": "Open Privacy & Data",
+        "stripTrailingPeriod": "Remove trailing period",
+        "stripTrailingPeriodDescription": "Automatically remove the final period from dictation output while keeping question marks, exclamation marks, ellipses, and abbreviations."
       },
       "audio": {
         "title": "Audio",
