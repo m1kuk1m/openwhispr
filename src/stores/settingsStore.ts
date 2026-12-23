@@ -611,13 +611,11 @@ function migrateMicrophoneSelectionMode() {
 
 migrateMicrophoneSelectionMode();
 
-// Automatic updates default on for new installs only. An install that already
-// finished onboarding keeps the manual download-and-install flow until the
-// user opts in.
+// Personal fork: keep automatic updates off by default so upstream releases do
+// not silently overwrite local customizations.
 function initializeAutoUpdatesDefault() {
   if (!isBrowser || localStorage.getItem("autoUpdatesEnabled") !== null) return;
-  const isExistingInstall = localStorage.getItem("onboardingCompleted") === "true";
-  localStorage.setItem("autoUpdatesEnabled", String(!isExistingInstall));
+  localStorage.setItem("autoUpdatesEnabled", "false");
 }
 
 initializeAutoUpdatesDefault();
@@ -2270,7 +2268,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   notifyMeetingDetection: readBoolean("notifyMeetingDetection", true),
   notifyCalendarReminders: readBoolean("notifyCalendarReminders", true),
   meetingDetectionIgnoredApps: parseIgnoredApps(readString("meetingDetectionIgnoredApps", "[]")),
-  autoUpdatesEnabled: readBoolean("autoUpdatesEnabled", true),
+  autoUpdatesEnabled: readBoolean("autoUpdatesEnabled", false),
   // Login lists come from main. The old shared cache can belong to another account.
   gcalAccounts: [],
   gcalConnected: false,
